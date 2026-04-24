@@ -33,12 +33,7 @@ public class OrderService {
     public List<Order> sortedByAmountDescending() {
         List<Order> copy = new ArrayList<Order>(repo.findAll());
         // Anonymous inner class — should be a lambda or Comparator.comparing(...).reversed()
-        Collections.sort(copy, new Comparator<Order>() {
-            @Override
-            public int compare(Order a, Order b) {
-                return b.getAmount().compareTo(a.getAmount());
-            }
-        });
+        copy.sort((a, b) -> b.getAmount().compareTo(a.getAmount()));
         return copy;
     }
 

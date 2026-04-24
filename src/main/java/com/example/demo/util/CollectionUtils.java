@@ -2,7 +2,6 @@ package com.example.demo.util;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -47,11 +46,11 @@ public final class CollectionUtils {
 
     public static Map<String, String> defaultHeaders() {
         // Explicit diamond + unmodifiableMap around literal — Map.of candidate
-        Map<String, String> m = new HashMap<String, String>();
-        m.put("Content-Type", "application/json");
-        m.put("Accept", "application/json");
-        m.put("X-Client", "jdk-updater-demo");
-        return Collections.unmodifiableMap(m);
+        return Map.of(
+            "Content-Type", "application/json",
+            "Accept", "application/json",
+            "X-Client", "jdk-updater-demo"
+        );
     }
 
     public static <T extends Comparable<T>> T minOrNull(List<T> input) {

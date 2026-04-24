@@ -5,7 +5,6 @@ import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
@@ -27,7 +26,7 @@ public class InMemoryOrderRepository {
         Date weekAgo = cal.getTime();
 
         // Arrays.asList — should be List.of
-        this.orders = new ArrayList<Order>(Arrays.asList(
+        this.orders = new ArrayList<>(List.of(
                 new Order(100L, 1L, new BigDecimal("49.99"), "PAID",    weekAgo),
                 new Order(101L, 2L, new BigDecimal("19.50"), "PENDING", new Date()),
                 new Order(102L, 1L, new BigDecimal("150.00"), "PAID",   new Date()),

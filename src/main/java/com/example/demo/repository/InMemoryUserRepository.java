@@ -5,8 +5,6 @@ import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
@@ -23,13 +21,13 @@ public class InMemoryUserRepository {
 
     public InMemoryUserRepository() {
         // Double-brace initialization (anti-pattern, creates anonymous subclass) — should be Map.of
-        this.users = new HashMap<Long, User>() {{
-            put(1L, new User(1L, "alice", "alice@example.com", "ADMIN", true));
-            put(2L, new User(2L, "bob", "bob@example.com", "USER", true));
-            put(3L, new User(3L, "charlie", "charlie@example.com", "USER", false));
-            put(4L, new User(4L, "dave", "dave@example.com", "USER", true));
-            put(5L, new User(5L, "eve", "eve@example.com", "USER", true));
-        }};
+        this.users = Map.of(
+            1L, new User(1L, "alice", "alice@example.com", "ADMIN", true),
+            2L, new User(2L, "bob", "bob@example.com", "USER", true),
+            3L, new User(3L, "charlie", "charlie@example.com", "USER", false),
+            4L, new User(4L, "dave", "dave@example.com", "USER", true),
+            5L, new User(5L, "eve", "eve@example.com", "USER", true)
+        );
     }
 
     public User findById(Long id) {
