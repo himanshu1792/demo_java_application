@@ -1,0 +1,84 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Demo API",
+    "description": "Simple Java 7 Spring Boot app with 3 endpoints",
+    "version": "0.0.1-SNAPSHOT"
+  },
+  "host": "localhost:8080",
+  "basePath": "/",
+  "schemes": ["http"],
+  "consumes": ["application/json"],
+  "produces": ["application/json"],
+  "paths": {
+    "/api/greet/{name}": {
+      "get": {
+        "summary": "Greet the caller by name",
+        "operationId": "greet",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A greeting message",
+            "schema": { "$ref": "#/definitions/Message" }
+          }
+        }
+      }
+    },
+    "/api/farewell/{name}": {
+      "get": {
+        "summary": "Say farewell to the caller",
+        "operationId": "farewell",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A farewell message",
+            "schema": { "$ref": "#/definitions/Message" }
+          }
+        }
+      }
+    },
+    "/api/transform": {
+      "post": {
+        "summary": "Transform the provided input text",
+        "operationId": "transform",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": { "$ref": "#/definitions/Message" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Transformed message",
+            "schema": { "$ref": "#/definitions/Message" }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Message": {
+      "type": "object",
+      "properties": {
+        "input": { "type": "string" },
+        "output": { "type": "string" }
+      }
+    }
+  }
+}
