@@ -19,20 +19,10 @@ public final class FileUtils {
 
     public static List<String> readAllLines(String path) throws IOException {
         List<String> lines = new ArrayList<String>();
-        BufferedReader reader = null;
-        try {
-            reader = new BufferedReader(new FileReader(path));
+        try (BufferedReader reader = new BufferedReader(new FileReader(path))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 lines.add(line);
-            }
-        } finally {
-            if (reader != null) {
-                try {
-                    reader.close();
-                } catch (IOException ignored) {
-                    // swallowed
-                }
             }
         }
         return lines;
